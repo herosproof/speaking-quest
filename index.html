@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<script src="/icons/icons.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Speaking Quest 🎤 | Hero's Proof</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Kosugi+Maru&display=swap" rel="stylesheet">
@@ -535,7 +536,7 @@ function itemTarget(it){
   if(it.w){const parts=it.w.split('→').map(x=>x.trim()).filter(Boolean);return {en:itemText(it),accept:[itemText(it)].concat(parts)};}
   return {en:it.en,accept:it.a};
 }
-function itemVoiceFile(it){return it.w?('voice/word_'+wslug(it.w)+'.mp3'):('voice/spell_'+wslug(it.en)+'.mp3');}
+function itemVoiceFile(it){return it.w?('/story-mode/voice/lumi/word_'+wslug(it.w)+'.mp3'):('/story-mode/voice/lumi/say_'+wslug(it.en)+'.mp3');}
 /* play the model (real file first, TTS fallback), then call cb — with a safety
    timer because mobile speechSynthesis onend is unreliable */
 function sayModelThen(it,cb){
